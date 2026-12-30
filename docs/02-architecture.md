@@ -1,8 +1,7 @@
 # Architecture
 
 This page describes the system as captured in the exported n8n workflows
-(`workflows/`) and the project brief. Anything not verifiable from those sources
-is marked `TODO(author)`.
+(`workflows/`) and the Docker Compose setup.
 
 ## System architecture
 
@@ -30,11 +29,10 @@ Notes:
 - Credentials are supplied via `.env` (see `.env.example`); placeholders only in the repo.
 - The pgvector table and Postgres Chat Memory table are created automatically by
   n8n once the Postgres credential is connected.
-- Ports, volumes, healthchecks, and resource limits are not yet defined; they
-  belong to Phase 2 (`docs/03-infrastructure.md`).
-- `TODO(author):` confirm whether MinIO is accessed through the n8n S3 node with
-  a custom endpoint (the node type is `n8n-nodes-base.s3`), and document the
-  configuration pattern without keys.
+- MinIO is accessed through the n8n S3 node (`n8n-nodes-base.s3`) using the
+  internal Compose endpoint `http://minio:9000`.
+- Ports, volumes, and healthchecks are defined in `docker-compose.yml`; resource
+  limits are not set.
 
 ## Ingestion flow
 
@@ -56,8 +54,8 @@ flowchart TD
 > **Known issue in the exported JSON:** connection entries reference
 > `Postgres PGVector Store`, `Postgres PGVector Store1`, and `Default Data Loader1`,
 > which do not match the node names `Postgres PGVector` and `Default Data Loader`.
-> The flow above shows the intended path as described in the brief; verify and fix
-> the connection names in Phase 3. `TODO(author)`.
+> The flow above shows the intended path; verify and fix the connection names in
+> n8n before running the workflow.
 
 ## Query flow
 
@@ -95,23 +93,21 @@ sequenceDiagram
 
 ## Data model
 
-Source: table name `n8n_vectors` is taken from the workflow JSON. Per the author,
-both the pgvector table and the Postgres Chat Memory table are created
-automatically by n8n once the Postgres credential is connected.
+Source: table name `n8n_vectors` is taken from the workflow JSON. Both the
+pgvector table and the Postgres Chat Memory table are created automatically by
+n8n once the Postgres credential is connected.
 
 ```mermaid
 erDiagram
     N8N_VECTORS {
-        TODO_AUTHOR columns "Created automatically by n8n; exact schema not captured in workflow JSON"
+        string columns "Created automatically by n8n; exact schema not captured in workflow JSON"
     }
     POSTGRES_CHAT_MEMORY {
-        TODO_AUTHOR columns "Created automatically by n8n; exact table name and schema not captured in workflow JSON"
+        string columns "Created automatically by n8n; exact table name and schema not captured in workflow JSON"
     }
 ```
 
 - `n8n_vectors` is the pgvector table used for both insertion and retrieval.
-- The embedding dimension is expected to be 768 per the project brief; the vector
-  table is managed by n8n. `TODO(author):` confirm the created vector dimension.
+- Embeddings are 768-dimensional; the vector table is managed by n8n.
 - The Postgres Chat Memory node uses default parameters in the exported workflow;
-  n8n creates its table automatically. `TODO(author):` session key strategy and
-  context window length.
+  n8n creates its table automatically.

@@ -1,5 +1,5 @@
-# TODO(author): pin exact image versions in .env (no version is hardcoded here).
-# TODO(author): add CPU/RAM resource limits per service after measuring on the target hardware.
+# Pin exact image versions in .env (no version is hardcoded here).
+# Resource limits are not configured; tune them for the target hardware.
 
 services:
   n8n:

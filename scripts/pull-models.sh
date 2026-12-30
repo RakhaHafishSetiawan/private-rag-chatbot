@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Pulls the chat and embedding models into the running Ollama container.
 # Model tags come from the exported workflow JSON:
-#   - chat model: granite4:1b (unquantized, per author)
+#   - chat model: granite4:1b (unquantized)
 #   - embedding model: nomic-embed-text:latest
 
 CHAT_MODEL="${CHAT_MODEL:-granite4:1b}"

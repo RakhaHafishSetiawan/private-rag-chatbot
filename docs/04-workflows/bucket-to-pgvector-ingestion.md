@@ -42,8 +42,8 @@ the actual node names:
 - `Postgres PGVector Store1` → `Hardware Cooldown` (no node named this)
 - `Default Data Loader1` → `Postgres PGVector Store` (actual node name: `Default Data Loader`)
 
-This was preserved as exported rather than guessed. `TODO(author):` verify and fix
-the connections in n8n (or re-export) before relying on the workflow in Phase 3.
+This was preserved as exported rather than guessed. Verify and fix the
+connections in n8n (or re-export) before relying on the workflow.
 
 ## Sanitization applied
 
@@ -52,7 +52,7 @@ The exported JSON was sanitized before committing. Removed:
 - `credentials` blocks on Search a bucket, Download a file, Postgres PGVector, and
   Embeddings Ollama (S3, Postgres, and Ollama credential IDs and names).
 - Workflow `id`, `versionId`, `webhookId` values, and `meta.instanceId`.
-- The author's real bucket name in the `Download a file` node was replaced with the
+- The original bucket name in the `Download a file` node was replaced with the
   placeholder `your-bucket` (the search node already used `your-bucket`).
 
 After importing, create your own credentials in n8n:
@@ -62,17 +62,13 @@ After importing, create your own credentials in n8n:
 - **Ollama** credential for Embeddings Ollama
 
 Infrastructure credentials (n8n, Postgres, MinIO) are configured via `.env`;
-see `.env.example` for placeholders. Per the author, n8n automatically creates the
-pgvector table (`n8n_vectors`) once the Postgres credential is connected.
+see `.env.example` for placeholders. n8n automatically creates the pgvector table
+(`n8n_vectors`) once the Postgres credential is connected.
 
-`TODO(author):` add exact credential setup steps and confirm the MinIO endpoint
-override pattern (without keys) in Phase 3.
+## Notes
 
-## Unknowns
-
-- `TODO(author):` chunk size, overlap, and splitter configuration (Default Data Loader
-  has `options: {}`, i.e. defaults).
-- `TODO(author):` which file types were ingested and which are untested.
-- `TODO(author):` ingestion idempotency (what happens if the workflow runs twice).
-- `TODO(author):` why the cooldown is 4 minutes and any measured evidence.
-- `TODO(author):` confirm the bucket name placeholder and sample-document seeding plan.
+- Chunk size, overlap, and splitter are left at the Default Data Loader defaults
+  (`options: {}`).
+- Supported input file types and ingestion idempotency are not configured in the
+  exported workflow.
+- The hardware cooldown is a 4-minute wait between items.

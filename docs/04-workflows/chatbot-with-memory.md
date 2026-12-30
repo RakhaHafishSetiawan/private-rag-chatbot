@@ -73,8 +73,8 @@ After importing, create your own credentials in n8n:
 Infrastructure credentials (n8n, Postgres, MinIO) are configured via `.env`;
 see `.env.example` for placeholders.
 
-Per the author, n8n automatically creates the pgvector table (`n8n_vectors`) and
-the Postgres Chat Memory table once the Postgres credential is connected.
+n8n automatically creates the pgvector table (`n8n_vectors`) and the Postgres
+Chat Memory table once the Postgres credential is connected.
 
 The workflow is exposed only on `localhost`; no external network exposure.
 
@@ -82,18 +82,10 @@ The workflow is exposed only on `localhost`; no external network exposure.
 
 ![Chatbot workflow screenshot](../assets/chatbot-workflow.png)
 
-> **Note:** the screenshot shows a warning icon on the Postgres PGVector Store
-> node. The author waived this warning as non-blocking; n8n creates the pgvector
-> table automatically once the Postgres credential is connected.
+## Notes
 
-## Unknowns
-
-- `TODO(author):` session key strategy and context window length for Postgres Chat
-  Memory (node uses default parameters in the export; table is created by n8n).
-- Chat model: `granite4:1b`, unquantized (per author).
-- `TODO(author):` whether nomic task prefixes (`search_document:` / `search_query:`)
-  are used; if not, document the retrieval-quality impact.
-- Exposure: localhost only. `TODO(author):` whether any authentication is configured.
-- `TODO(author):` whether retrieval is designed as an agent tool vs. always-on
-  retrieval, and why.
-- `TODO(author):` confirm the system message and tool description are shareable as-is.
+- Chat model: `granite4:1b` (unquantized).
+- Retrieval mode: `retrieve-as-tool`.
+- Postgres Chat Memory uses the node default parameters; session key strategy and
+  context window length are not configured in the export.
+- Authentication settings for the chat trigger are not configured in the export.

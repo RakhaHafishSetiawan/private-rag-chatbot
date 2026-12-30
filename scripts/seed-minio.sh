@@ -3,7 +3,6 @@ set -euo pipefail
 
 # Creates the source-documents bucket in MinIO and uploads public sample documents.
 # Requires the MinIO Client (mc) on the host: https://min.io/docs/minio/linux/reference/minio-mc.html
-# TODO(author): document/install the mc CLI in docs/03-infrastructure.md.
 
 if [[ ! -f .env ]]; then
   echo "Missing .env. Copy .env.example to .env and fill in values." >&2
@@ -34,7 +33,6 @@ if [[ ! -d "${SAMPLE_DOCS_DIR}" ]]; then
 fi
 
 if [[ -z "$(find "${SAMPLE_DOCS_DIR}" -type f -print -quit)" ]]; then
-  # TODO(author): add public-domain / open-licensed sample documents to sample-docs/.
   echo "No files found in ${SAMPLE_DOCS_DIR}. Add sample documents first." >&2
   exit 1
 fi

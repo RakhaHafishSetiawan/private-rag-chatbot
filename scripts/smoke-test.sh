@@ -2,7 +2,6 @@
 set -euo pipefail
 
 # Verifies that the local stack is up. All endpoints are localhost-only.
-# TODO(author): confirm endpoints and expected responses against the final compose setup.
 
 if [[ ! -f .env ]]; then
   echo "Missing .env. Copy .env.example to .env and fill in values." >&2

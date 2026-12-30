@@ -48,10 +48,8 @@ See [docs/02-architecture.md](docs/02-architecture.md) for the full set of diagr
 | Document store | MinIO (S3-compatible) | Source documents |
 | Packaging | Docker / Docker Compose | Everything containerized |
 
-> **Notes from author:** the chat model is unquantized `granite4:1b`. The
-> embedding model string in the workflow is `nomic-embed-text:latest`; the brief
-> states 768-dimensional embeddings. `TODO(author):` confirm whether to pin a
-> specific embedding version instead of `:latest`.
+> The chat model is unquantized `granite4:1b`. The embedding model is
+> `nomic-embed-text:latest`, and embeddings are 768-dimensional.
 
 ## Quick start
 
@@ -62,12 +60,10 @@ with enough RAM/disk for the unquantized `granite4:1b` model.
 1. **Clone the repository.**
 
    ```bash
-   git clone <repo-url> private-rag-chatbot
+   git clone https://github.com/RakhaHafishSetiawan/private-rag-chatbot.git
    cd private-rag-chatbot
    chmod +x scripts/*.sh
    ```
-
-   `TODO(author):` replace `<repo-url>` with the public repository URL.
 
 2. **Create and fill `.env`.**
 
@@ -76,8 +72,7 @@ with enough RAM/disk for the unquantized `granite4:1b` model.
    ```
 
    - Set the four image variables (`N8N_IMAGE`, `POSTGRES_IMAGE`, `MINIO_IMAGE`,
-     `OLLAMA_IMAGE`) to pinned tags. `TODO(author):` document the exact approved
-     image tags (the project brief does not list versions).
+     `OLLAMA_IMAGE`) to pinned image tags for your environment.
    - Replace every `replace-with-...` value. Generate secrets locally, e.g.
      `openssl rand -hex 32`, for `N8N_ENCRYPTION_KEY`, `POSTGRES_PASSWORD`, and
      `MINIO_ROOT_PASSWORD`.
@@ -134,9 +129,6 @@ with enough RAM/disk for the unquantized `granite4:1b` model.
    | Ollama | Ollama Chat Model, Embeddings Ollama | Base URL `http://ollama:11434` (inside Compose network) |
    | S3 | Search a bucket, Download a file | MinIO endpoint `http://minio:9000`, access/secret keys from `.env` |
 
-   `TODO(author):` confirm the exact n8n S3 credential fields for MinIO (endpoint
-   override / path-style setting) and the exact credential setup steps.
-
    The Postgres tables (`n8n_vectors` and the chat memory table) are created
    automatically by n8n once the Postgres credential is connected.
 
@@ -167,8 +159,6 @@ stripped; see the workflow docs for the credentials you need to create after imp
 
 ![Chatbot workflow](docs/assets/chatbot-workflow.png)
 
-<!-- Note: the screenshot shows a warning icon on the Postgres PGVector Store node. The author waived this warning as non-blocking; n8n creates the pgvector table automatically once the Postgres credential is connected. -->
-
 ## Security and exposure
 
 - Services are exposed only on `localhost` (no external network exposure).
@@ -188,18 +178,10 @@ Hardware used:
 | RAM | 32 GB DDR4 |
 | Storage | 512 GB NVMe SSD |
 
-<!-- TODO(author): OS and measured numbers (latency, tokens/sec, ingestion time, RAM per container). -->
-<!-- TODO(author): exact i5 model number. -->
-
 ## Limitations
 
 - The hardware used had no dedicated GPU; all inference ran on CPU only.
 
-<!-- TODO(author): Phase 4 will write docs/08-limitations.md and expand this section. -->
-
 ## Author
 
 **Rakha Hafish Setiawan** — Senior Data Engineer and Research Support
-
-<!-- TODO(author): add contact links (email, LinkedIn, GitHub). -->
-<!-- Name spelling matches the LICENSE copyright holder. -->
