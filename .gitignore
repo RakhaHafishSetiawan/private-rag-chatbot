@@ -1,0 +1,29 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Local data / volumes
+data/
+volumes/
+postgres-data/
+minio-data/
+n8n-data/
+*.sqlite
+*.sqlite3
+
+# Model files
+*.gguf
+*.ggml
+*.bin
+models/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Logs
+*.log
