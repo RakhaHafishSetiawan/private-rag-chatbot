@@ -4,9 +4,9 @@ A fully local retrieval-augmented chatbot: n8n, Ollama, PostgreSQL with pgvector
 
 ## Demo
 
-<video src="docs/assets/n8n-chatbot-demo.mp4" controls width="100%"></video>
+![Chatbot demo](docs/assets/n8n-chatbot-demo.gif)
 
-[Watch the chatbot demo (MP4)](docs/assets/n8n-chatbot-demo.mp4)
+[Watch the full-resolution demo (MP4)](docs/assets/n8n-chatbot-demo.mp4)
 
 ## What this demonstrates
 
